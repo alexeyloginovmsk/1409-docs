@@ -2,6 +2,8 @@ import os, sqlite3, secrets, hmac, uuid
 from pathlib import Path
 from functools import wraps
 from flask import Flask, render_template, request, redirect, url_for, session, abort, g, flash
+from markupsafe import Markup, escape
+import re
 from werkzeug.security import generate_password_hash, check_password_hash
 import click
 
@@ -31,6 +33,25 @@ def create_admin(username,password):
     except sqlite3.IntegrityError:
         raise click.ClickException('Администратор уже существует')
     click.echo('Администратор создан')
+@app.template_filter('document_body')
+def document_body(body):
+    # Escape user input before applying a deliberately limited formatting syntax.
+    def inline(value):
+        return re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', str(escape(value)))
+    result = []
+    for line in body.splitlines():
+        if line.startswith('## '):
+            result.append('<h2>' + inline(line[3:]) + '</h2>')
+        elif line.startswith('### '):
+            result.append('<h3>' + inline(line[4:]) + '</h3>')
+        elif line.startswith('- '):
+            result.append('<p class="bullet">• ' + inline(line[2:]) + '</p>')
+        elif line.strip():
+            result.append('<p>' + inline(line) + '</p>')
+        else:
+            result.append('<br>')
+    return Markup(''.join(result))
+
 def token():
     if 'csrf' not in session: session['csrf']=secrets.token_urlsafe(32)
     return session['csrf']
