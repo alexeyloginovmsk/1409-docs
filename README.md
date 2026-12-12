@@ -23,3 +23,6 @@ flask --app app run
 Новый адаптивный интерфейс, локальные SVG-иконки, поиск в диалоге (Ctrl/⌘ K), фильтры управления, ранняя установка темы, анимации с prefers-reduced-motion. Исправлено хеширование для Python без scrypt. Схема SQLite не изменена. Перед обновлением сохраните instance/docs.sqlite и SECRET_KEY. Не публикуйте приватные документы: публикации доступны всем.
 
 Референсы: https://material-web.dev/theming/material-theming/ · https://linear.app/now/behind-the-latest-design-refresh · https://habr.com/ru/companies/tbank/articles/853498/
+
+## Workspace v3
+Компактная главная, Docs Studio, мобильная нижняя навигация, панель форматирования и безопасный предпросмотр. Форматирование ограничено заголовками, жирным текстом и маркированными строками; произвольный HTML экранируется. Схема базы не изменена.
